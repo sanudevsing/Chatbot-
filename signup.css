@@ -1,0 +1,267 @@
+/* General styles */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    overflow: hidden;
+}
+
+/* Main container */
+.container {
+    display: flex;
+    flex-wrap: wrap; /* Allows stacking on smaller screens */
+    width: 90%;
+    max-width: 1200px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+/* Form container */
+.form-container {
+    flex: 1;
+    padding: 40px;
+    color: white;
+    min-width: 300px; /* Ensures form remains readable on smaller screens */
+}
+
+/* Image container */
+.image-container {
+    position: relative;
+    margin-bottom: 5px;
+    display: inline-block;
+    width: 30px; /* Default size */
+    height: 30px;
+}
+
+/* Image */
+.image img {
+    width: 100%;
+    max-width: rem; /* Default max width */
+}
+
+/* Pulse effect */
+.image-pulse {
+    position: absolute;
+    top: 25%;
+    left: 25%;
+    transform: translate(-25%, -25%);
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    animation: pulse 2s infinite ease-in-out;
+}
+
+/* Responsive form fields */
+.input-group {
+    position: relative;
+    margin-bottom: 25px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.5);
+    background: transparent;
+    color: white;
+    outline: none;
+    font-size: 16px;
+}
+
+.input-group label {
+    position: absolute;
+    top: 10px;
+    left: 0;
+    pointer-events: none;
+    transition: 0.3s ease;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.input-group input:focus + label,
+.input-group input:valid + label {
+    top: -20px;
+    font-size: 12px;
+    color: white;
+}
+
+/* Signup button */
+.signup-btn {
+    width: 100%;
+    padding: 12px;
+    background-color: #00bcd4;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+}
+
+.signup-btn:hover {
+    background-color: #0097a7;
+}
+
+/* Login link */
+.login-link {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.login-link a {
+    color: #00bcd4;
+    text-decoration: none;
+}
+
+/* Animation container */
+.animation-container {
+    flex: 1;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* Bubbles */
+.bubble {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    animation: float 6s infinite linear;
+}
+
+.bubble1 {
+    width: 60px;
+    height: 60px;
+    bottom: -100px;
+    left: 20%;
+    animation-delay: 0.5s;
+}
+
+.bubble2 {
+    width: 80px;
+    height: 80px;
+    top: -100px;
+    right: 10%;
+    animation-delay: 1.5s;
+}
+
+.bubble3 {
+    width: 40px;
+    height: 40px;
+    bottom: -100px;
+    right: 30%;
+    animation-delay: 2.5s;
+}
+
+/* Floating animation */
+@keyframes float {
+    0% {
+        transform: translateY(0);
+        opacity: 0;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-800px);
+        opacity: 0;
+    }
+}
+
+/* Waves */
+.wave {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100px;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0,56.5C112,42.3,280,8.2,406,30.2C532,52.2,660,80.3,788,66.5C916,52.7,1044,18.8,1172,10.2C1200,8.8,1200,0,1200,0L0,0Z" style="fill:rgba(255,255,255,0.1);"/></svg>') repeat-x;
+    animation: wave 7s infinite linear;
+}
+
+@keyframes wave {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-100%);
+    }
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+    .container {
+        flex-direction: column; /* Stacks elements on smaller screens */
+    }
+
+    .image img {
+        max-width: 15rem;
+    }
+
+    .form-container {
+        padding: 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    .image img {
+        max-width: 12rem;
+    }
+
+    .form-container {
+        padding: 20px;
+    }
+
+    .bubble {
+        width: 50px;
+        height: 50px;
+    }
+
+    .bubble2 {
+        width: 60px;
+        height: 60px;
+    }
+
+    .bubble3 {
+        width: 30px;
+        height: 30px;
+    }
+}
+
+@media (max-width: 480px) {
+    .image img {
+        max-width: 10rem;
+    }
+
+    .form-container {
+        padding: 15px;
+    }
+
+    .bubble {
+        width: 40px;
+        height: 40px;
+    }
+
+    .bubble2 {
+        width: 50px;
+        height: 50px;
+    }
+
+    .bubble3 {
+        width: 25px;
+        height: 25px;
+    }
+
+    .signup-btn {
+        font-size: 14px;
+        padding: 10px;
+    }
+}

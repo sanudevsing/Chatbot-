@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="/static/css/admin/admin_dashboard.css">
+    <script src="../static/js/admin/admin.js" defer></script>
+    <script src="../static/js/admin/admin_dashboard.js" defer></script>
+</head>
+<body>
+    <header>
+       <div class="logo">
+                <div class="logo-icon">
+                  <img src="{{ url_for('static', filename='srs/LogoConverseAI2.png') }}">
+                </div>
+                <div class="logo-text">ConverseAI</div>
+            </div>
+        <button id="logoutBtn" class="auth-button login-btn" onclick="location.href='{{ url_for('admin_logout') }}'">Logout</button>
+    </header>
+
+    <main>
+        <h1>Admin Dashboard</h1>
+
+        <div class="table-container">  <!-- Responsive wrapper -->
+            <table>
+                <thead>
+                    <tr>
+                        <th>User ID</th>
+                        <th>Email</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="userTableBody">
+                    {% for user in users %}
+                    <tr>
+                        <td data-label="User ID">{{ user._id }}</td>
+                        <td data-label="Email">{{ user.email }}</td>
+                        <td data-label="Action">
+                            <button class="delete-btn" onclick="deleteUser('{{ user.email }}')">Delete</button>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    </main>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ConverseAI Chat</title>
+     <link rel="stylesheet" href="{{ url_for('static', filename='css/Guestchat.css') }}">
+</head>
+<body><!-- Background particles -->
+    <div id="particles-container"></div>
+    
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon">
+                   <img src="{{ url_for('static', filename='srs/LogoConverseAI2.png') }}">
+                </div>
+                <div class="logo-text">ConverseAI</div>
+            </div>
+            <div class="auth-buttons">
+                <!-- Flask URL routing using JavaScript -->
+                <button class="auth-button login-btn" onclick="location.href='{{ url_for('account') }}'">Login</button>
+                <button class="auth-button signup-btn" onclick="location.href='{{ url_for('signup') }}'">Sign Up</button>
+            </div>
+        </header>
+    
+        <div class="questions-counter">
+            <div class="counter-icon">⏱️</div>
+            <div class="counter-text">Daily Questions: <span id="question-count" class="counter-value">0</span>/5</div>
+            <div class="progress-bar">
+                <div id="progress" class="progress"></div>
+            </div>
+        </div>
+    
+        <div class="chat-container">
+            <div class="chat-header">
+              <div class="logo-icon">
+                    <img src="{{ url_for('static', filename='srs/LogoConverseAI2.png') }}">
+                </div>
+                <div>
+                    <div class="chat-title">ConverseAI Assistant</div>
+                    <div class="chat-status">
+                        <div class="status-dot"></div>
+                        <span>Online</span>
+                    </div>
+                </div>
+            </div>
+            <div class="chat-body" id="chat-body">
+                <div class="welcome-message">
+                    <h3 class="welcome-title">👋 Welcome to ConverseAI!</h3>
+                    <p class="welcome-text">I'm your AI assistant, ready to help with information, tasks, and creative ideas. As a guest, you can ask 5 questions per day. Sign up for unlimited access!</p>
+                    <div class="features-list">
+                        <div class="feature-item"><span class="feature-icon">⚡</span> Fast Responses</div>
+                        <div class="feature-item"><span class="feature-icon">🧠</span> Advanced AI</div>
+                        <div class="feature-item"><span class="feature-icon">🔒</span> Secure Chat</div>
+                        <div class="feature-item"><span class="feature-icon">✨</span> 24/7 Available</div>
+                    </div>
+                </div>
+                <div class="message bot-message">
+                    Hello! I'm ConverseAI. How can I help you today?
+                    <div class="message-time">Now</div>
+                </div>
+                <div class="typing-indicator" id="typing-indicator">
+                    <div class="typing-dots">
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="chat-input-container">
+                <input type="text" class="chat-input" id="chat-input" placeholder="Type your message here..." autocomplete="off">
+                <button class="send-btn" id="send-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                        <path d="M15.964.686a.5.5 0 0 0-.65-.65L.767 5.855H.766l-.452.18a.5.5 0 0 0-.082.887l.41.26.001.002 4.995 3.178 3.178 4.995.002.002.26.41a.5.5 0 0 0 .886-.083l6-15Zm-1.833 1.89L6.637 10.07l-.215-.338a.5.5 0 0 0-.154-.154l-.338-.215 7.494-7.494 1.178-.471-.47 1.178Z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Limit reached modal -->
+    <div class="limit-modal" id="limit-modal">
+        <div class="modal-content">
+            <div class="modal-icon">🔒</div>
+            <h2 class="modal-title">Question Limit Reached</h2>
+            <p class="modal-text">You've reached your daily limit of 5 questions as a guest user. Sign up for a free account to enjoy unlimited conversations with ConverseAI!</p>
+            <div class="modal-buttons">
+                <button class="modal-btn signup-modal-btn" onclick="location.href='{{ url_for('signup') }}'">Sign Up Now</button>
+                <button class="modal-btn close-modal-btn" id="close-modal-btn">Maybe Later</button>
+            </div>
+        </div>
+    </div>
+ <script src="{{ url_for('static', filename='js/Guestchat.js/') }}"></script>
+</body>
+</html>

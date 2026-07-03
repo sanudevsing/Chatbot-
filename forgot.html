@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ConverseAI - Forgot Password</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/forgot.css') }}">
+</head>
+<body>
+    <div class="forgot-container">
+        <div class="forgot-form">
+            <h1>Forgot Password</h1>
+            <p>Enter your email address to reset your password.</p>
+            <form id="forgotForm">
+                <div class="input-group">
+                    <!-- FIXED: Use correct name="forgot_email" -->
+                    <input type="email" id="forgot_email" name="forgot_email" required>
+                    <label for="forgot_email">Email</label>
+                </div>
+                <button type="submit" class="reset-btn">Send</button>
+            </form>
+            <div class="back-to-login">
+                <p>Remember your password? <a href="{{ url_for('account') }}">Back to Login</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ensure forgot.js exists in static/js/ -->
+    <script src="{{ url_for('static', filename='js/forgot.js') }}"></script>
+</body>
+</html>

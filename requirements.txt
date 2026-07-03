@@ -1,0 +1,6 @@
+flask-cors
+Flask
+Flsak-Session
+pymongo
+Werkzeug
+google.generativeai

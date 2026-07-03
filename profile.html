@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile</title>
+   <link rel="stylesheet" href="{{ url_for('static', filename='css/profile.css') }}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body>
+    <div id="profile_page">
+        <div id="content">
+            <button class="auth-button profile-btn" onclick="location.href='{{ url_for('index') }}'">👤</button>
+            <div id="cover">
+                <div id="avatar">
+                    <div class="logo">
+                        <div class="logo-icon">🤖</div>
+                    </div>
+                </div>
+            </div>
+            <div id="info">
+               <h1><span>Email ID: </span><span id="user_email">{{ user.email }}</span></h1>
+               <h1><span>Password: </span><span id="user_password">{{ user.password }}</span></h1>
+            </div>
+        </div>
+    </div>
+<script src="{{ url_for('static', filename='js/profile.js') }}"></script>
+</body>
+</html>
+
